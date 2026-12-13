@@ -1,0 +1,24 @@
+[package]
+name = "savedecoder-core"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "savedecoder_core"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64 = "0.22"
+dirs = "5"
+flate2 = "1"
+lz4_flex = "0.11"
+memchr = "2"
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+zstd = "0.13"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"

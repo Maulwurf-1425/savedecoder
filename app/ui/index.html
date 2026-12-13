@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savedecoder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Savedecoder</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="edit" role="tab">Bearbeiten</button>
+      <button class="tab" data-tab="diff" role="tab">Vergleichen</button>
+      <button class="tab" data-tab="backups" role="tab">Backups</button>
+    </nav>
+    <div id="status" class="status" aria-live="polite"></div>
+    <button id="update" class="primary small" hidden></button>
+    <span id="version" class="muted small-text"></span>
+  </header>
+
+  <main>
+    <!-- Bearbeiten -->
+    <section id="tab-edit" class="view active">
+      <aside class="pane games">
+        <div class="pane-head">
+          <input id="game-search" type="search" placeholder="Spiele filtern …" autocomplete="off">
+        </div>
+        <ul id="game-list" class="list"></ul>
+      </aside>
+
+      <aside class="pane files">
+        <div class="pane-head">
+          <div id="files-title" class="pane-title">Spielstände</div>
+          <form id="open-form" class="row">
+            <input id="open-path" type="text" placeholder="oder Dateipfad einfügen …" autocomplete="off">
+            <button type="submit">Öffnen</button>
+          </form>
+        </div>
+        <ul id="file-list" class="list"></ul>
+      </aside>
+
+      <section class="pane doc">
+        <div id="doc-empty" class="empty">
+          <p>Wähle links ein Spiel und einen Spielstand.</p>
+          <p class="muted">Gespeichert wird erst nach einer Prüfung und immer mit Backup.</p>
+        </div>
+        <div id="doc" hidden>
+          <div class="doc-head">
+            <div id="doc-path" class="doc-path"></div>
+            <div class="doc-meta">
+              <span id="doc-chain" class="chip"></span>
+              <span id="doc-count" class="chip"></span>
+              <span id="doc-state" class="chip"></span>
+            </div>
+            <div id="doc-banner" class="banner" hidden></div>
+          </div>
+          <div class="toolbar">
+            <input id="field-search" type="search" placeholder="Werte suchen (Name oder Pfad) …" autocomplete="off">
+            <span id="edit-count" class="muted"></span>
+            <button id="btn-reset" class="ghost" disabled>Zurücksetzen</button>
+            <button id="btn-save" class="primary" disabled>Speichern …</button>
+          </div>
+          <form id="raw-form" class="toolbar" hidden>
+            <span class="muted">Freie Position:</span>
+            <input id="raw-offset" type="text" placeholder="z. B. 0x2A864" autocomplete="off" class="narrow">
+            <select id="raw-type">
+              <option>int32</option><option>int16</option><option>int64</option><option>uint8</option>
+              <option>uint16</option><option>uint32</option><option>uint64</option><option>int8</option>
+              <option>float</option><option>double</option><option>bool</option>
+            </select>
+            <button type="submit">Wert hinzufügen</button>
+            <span class="muted">Stellen findest du über „Vergleichen → Wert finden“.</span>
+          </form>
+          <div id="confirm" class="confirm" hidden>
+            <div class="confirm-title">Diese Änderungen speichern?</div>
+            <ul id="confirm-list"></ul>
+            <p class="muted">Vorher wird automatisch ein Backup angelegt. Das Spiel sollte dabei geschlossen sein.</p>
+            <div class="row end">
+              <button id="btn-cancel" class="ghost">Abbrechen</button>
+              <button id="btn-confirm" class="primary">Jetzt speichern</button>
+            </div>
+          </div>
+          <div id="tree" class="tree"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Vergleichen -->
+    <section id="tab-diff" class="view">
+      <div class="pane wide">
+        <h2>Zwei Spielstände vergleichen</h2>
+        <p class="muted">Tipp: Spielstand sichern, im Spiel einen Wert ändern (z. B. Geld ausgeben), erneut speichern – dann beide vergleichen.</p>
+        <div class="grid2">
+          <label>Spielstand A (vorher)
+            <input id="diff-a" type="text" list="known-files" placeholder="Pfad …" autocomplete="off">
+          </label>
+          <label>Spielstand B (nachher)
+            <input id="diff-b" type="text" list="known-files" placeholder="Pfad …" autocomplete="off">
+          </label>
+        </div>
+        <datalist id="known-files"></datalist>
+        <div class="row">
+          <button id="btn-diff" class="primary">Vergleichen</button>
+        </div>
+        <div id="diff-out"></div>
+
+        <h2>Wert über seine Änderung finden</h2>
+        <p class="muted">Für Dateien ohne Feldnamen: „In A stand 500, in B steht 650“ findet die Stelle, an der der Wert gespeichert ist.</p>
+        <div class="row">
+          <label class="inline">Wert in A <input id="fv-old" type="text" inputmode="decimal" placeholder="500"></label>
+          <label class="inline">Wert in B <input id="fv-new" type="text" inputmode="decimal" placeholder="650"></label>
+          <button id="btn-find">Suchen</button>
+        </div>
+        <div id="find-out"></div>
+      </div>
+    </section>
+
+    <!-- Backups -->
+    <section id="tab-backups" class="view">
+      <div class="pane wide">
+        <div class="row between">
+          <h2>Backups</h2>
+          <button id="btn-backups-refresh" class="ghost">Aktualisieren</button>
+        </div>
+        <p class="muted">Vor jedem Speichern und jeder Wiederherstellung wird der vorherige Stand hier gesichert.</p>
+        <div id="backup-out"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

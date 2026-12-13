@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/cli", "app/src-tauri"]
+# Die Tauri-App wird nur auf ausdrücklichen Wunsch gebaut (`cargo build -p savedecoder-app`).
+default-members = ["crates/core", "crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+# Dekomprimieren und Entropie-Berechnung sind im Debug-Build sonst sehr langsam.
+opt-level = 2
